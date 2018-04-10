@@ -1,6 +1,6 @@
 Welcome to the Merchants-Guide-to-the-Galaxy wiki!
 这里当作博客记录一些学习的笔记
-## # ## -------------------------------------------------------------------------------
+## # ## -------------------------------------------------------------------------------QQQQQQQQQQQQQQQ
 ## # ## 解决了数据库日期存储datetime造成差异的问题。
 在java new Date()之后精确到了毫秒，存储datetime会造成误差。所以解决方式是.getTime()方法获得Long型或者timestamp时间戳。
 实践中使用Long型解决了问题。
@@ -19,3 +19,15 @@ RocketMQ: 阿里巴巴的MQ中间件，在其多个产品下使用，并能够�
 ## # ## -------------------------------------------------------------------------------
 ## 到底什么时候该使用MQ？https://blog.csdn.net/xybelieve1990/article/details/70313216
 消息队列使用的四种场景介绍https://blog.csdn.net/seven__________7/article/details/70225830
+## # ## -------------------------------------------------------------------------------QQQQQQQQQQQQQQQQQQQQ
+## 解决了sql多表查询后统一入一张表的问题
+情景是3种流水账单，转账，充值，返利最终合并一张表显示流水
+解决方案 先用as统一列名 再union到一起
+(select toId,fromId,commission as amount,time,1 as type from commissionhistory where toId=3)
+UNION(select userId as toId,userId as fromId,topupAmount as amount,time,2 as type from topuphistory where userId=3)
+UNION(select toId,fromId,amount,time,3 as type from transferhistory where toId=3) ORDER BY time DESC
+
+## # ## -------------------------------------------------------------------------------QQQQQQQQQQQQQQQQQQQQ
+## 解决了sql多表查询后添加额外一个查询结果和数据库中没有的列元素
+解决方案 select 之后添加2 as type ，2为type列名的值
+![数据库结果如图](http://imgsrc.baidu.com/forum/pic/item/315fb32ac65c103830686ea6be119313b07e8954.jpg)
