@@ -31,3 +31,9 @@ UNION(select toId,fromId,amount,time,3 as type from transferhistory where toId=3
 ## 解决了sql多表查询后添加额外一个查询结果和数据库中没有的列元素
 解决方案 select 之后添加2 as type ，2为type列名的值
 ![数据库结果如图](http://imgsrc.baidu.com/forum/pic/item/315fb32ac65c103830686ea6be119313b07e8954.jpg)
+
+## # ## -------------------------------------------------------------------------------QQQQQQQQQQQQQQQQQQQQ
+## 解决了redis主从同步及哨兵集群 ,主从机握手失败要bind外网ip https://blog.csdn.net/yypzye/article/details/52281282
+slaveof xxx port 6379
+masterauth mypwd
+requirepass mypwd等
