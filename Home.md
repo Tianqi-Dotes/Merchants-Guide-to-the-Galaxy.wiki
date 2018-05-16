@@ -37,3 +37,5 @@ UNION(select toId,fromId,amount,time,3 as type from transferhistory where toId=3
 slaveof xxx port 6379
 masterauth mypwd
 requirepass mypwd等
+## # ## -------------------------------------------------------------------------------QQQQQQQQQQQQQQQQQQQQ
+## cmd 命令有先后顺序问题，设置变量要写在前面
