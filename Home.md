@@ -37,5 +37,20 @@ UNION(select toId,fromId,amount,time,3 as type from transferhistory where toId=3
 slaveof xxx port 6379
 masterauth mypwd
 requirepass mypwd等
+sentinel的配置和启动，先是redis-server 先来redis-cli 最后--sentinel
 ## # ## -------------------------------------------------------------------------------QQQQQQQQQQQQQQQQQQQQ
 ## cmd 命令有先后顺序问题，设置变量要写在前面
+## # ## -------------------------------------------------------------------------------QQQQQQQQQQQQQQQQQQQQ
+## 解决了zookeeper集群的搭建
+安装zookeeper，修改zkEnv.cmd里的javapath
+修改zkserver里的set ZOOCFG=..\conf\zoo1.cfg
+修改conf里的
+dataDir=D:/zookeeper/data/1
+# the port at which the clients will connect
+clientPort=2181
+
+server.1=127.0.0.1:2887:3887
+server.2=127.0.0.1:2888:3888
+server.3=127.0.0.1:2889:3889
+data目录下的1，2，3，分别配置myid里写入1，2，3
+然后启动server cli create节点 get等操作
