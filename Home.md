@@ -54,3 +54,8 @@ server.2=127.0.0.1:2888:3888
 server.3=127.0.0.1:2889:3889
 data目录下的1，2，3，分别配置myid里写入1，2，3
 然后启动server cli create节点 get等操作
+## # ## -------------------------------------------------------------------------------QQQQQQQQQQQQQQQQQQQQ
+## 解决了SPRINGBOOT 2.0整合redis mybatis mysql
+https://blog.csdn.net/Winter_chen001/article/details/80010967
+## # ## -------------------------------------------------------------------------------QQQQQQQQQQQQQQQQQQQQ
+## 解决了kafka原生 zookeeper搭建和自带zookeeper搭建
